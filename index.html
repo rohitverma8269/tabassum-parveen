@@ -68,7 +68,7 @@
       background: var(--parchment);
       color: var(--ink);
       line-height: 1.6;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     /* Ultra-subtle analog 35mm paper/film texture overlay */
@@ -289,18 +289,18 @@
 
     .hero-name {
       font-family: var(--font-serif);
-      font-size: clamp(3.1rem, 5.8vw, 5.15rem);
+      font-size: clamp(2.75rem, 5.8vw, 5.15rem);
       font-weight: 700;
-      line-height: 0.92;
+      line-height: 1.02;
       letter-spacing: -0.02em;
       color: var(--ink);
     }
 
     .red-director-svg {
       position: absolute;
-      inset: -12px -18px -14px -14px;
-      width: calc(100% + 32px);
-      height: calc(100% + 26px);
+      inset: -10px -16px -12px -12px;
+      width: calc(100% + 28px);
+      height: calc(100% + 22px);
       pointer-events: none;
     }
 
@@ -350,8 +350,10 @@
 
     .letterbox-meta-top {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 6px 12px;
       padding: 0 18px 12px;
       font-family: var(--font-mono);
       font-size: 0.66rem;
@@ -654,13 +656,13 @@
 
     .pt-bg-title {
       font-family: var(--font-serif);
-      font-size: clamp(3.6rem, 11vw, 9.6rem);
+      font-size: clamp(2.55rem, 10.2vw, 9.4rem);
       font-weight: 600;
-      line-height: 0.84;
+      line-height: 0.86;
       letter-spacing: 0.03em;
       text-align: center;
       color: rgba(245, 241, 232, 0.94);
-      margin-bottom: -24px;
+      margin-bottom: -22px;
       position: relative;
       z-index: 1;
       user-select: none;
@@ -672,12 +674,11 @@
       display: grid;
       grid-template-columns: 7.8fr 4.2fr;
       gap: 24px;
-      align-items: stretch;
+      align-items: start;
     }
 
     .pt-screen-card {
       position: relative;
-      aspect-ratio: 16 / 9;
       border-radius: 10px;
       overflow: hidden;
       background: #050609;
@@ -686,13 +687,20 @@
       cursor: pointer;
     }
 
-    .pt-screen-card img {
+    .pt-media-box {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: #050609;
+    }
+
+    .pt-media-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       transition: transform 0.55s ease;
     }
-    .pt-screen-card:hover img { transform: scale(1.03); }
+    .pt-screen-card:hover .pt-media-box img { transform: scale(1.03); }
 
     .pt-chyron {
       position: absolute;
@@ -1405,14 +1413,41 @@
       .mob-menu-btn { display: inline-flex; }
     }
 
+    .film-swipe-hint {
+      display: none;
+      text-align: center;
+      margin-top: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+    }
+
     @media (max-width: 600px) {
       .wrap { padding: 0 18px; }
       .film-rail { grid-template-columns: repeat(4, 82vw); padding: 8px 18px; }
-      .btn-editorial { display: none; }
+      .film-swipe-hint { display: block; }
+      .mh-right .btn-editorial { display: none; }
+      .letterbox-meta-top span:last-child { display: none; }
+      .wipe-knob { width: 38px; height: 38px; font-size: 0.72rem; }
+      .wipe-label-left, .wipe-label-right { top: 10px; font-size: 0.58rem; padding: 3px 8px; }
+      .pt-chyron {
+        position: static;
+        max-width: none;
+        border-radius: 0;
+        border-left: 0;
+        border-right: 0;
+        border-bottom: 0;
+        padding: 13px 14px;
+        background: #0d1018;
+      }
+      .pt-chyron-title { font-size: 0.94rem; }
+      .pt-play-ring { top: 50%; width: 52px; height: 52px; }
       .ed-row { grid-template-columns: 1fr; gap: 4px; }
       .edu-hairline-grid, .c-form-grid { grid-template-columns: 1fr; }
-      .pt-bg-title { margin-bottom: -10px; }
+      .pt-bg-title { margin-bottom: -8px; }
       .dl-v { font-size: 1.08rem; }
+      .ats-doc { padding: 22px 18px; }
     }
 
     @media print {
@@ -1464,12 +1499,12 @@
 
           <div class="name-stage">
             <h1 class="hero-name">TABASSUM<br>PARVEEN</h1>
-            <!-- Hand-Drawn Crimson Director Crop Lines & Underlines (Pure Crisp SVG) -->
+            <!-- Hand-Drawn Crimson Director Crop Marks & Editorial Underline (Crisp Non-Scaling SVG) -->
             <svg class="red-director-svg" viewBox="0 0 420 190" preserveAspectRatio="none" fill="none" aria-hidden="true">
-              <path d="M6 18 L28 18 M12 8 L12 34" stroke="#c81e1e" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M16 92 Q 190 88, 378 93" stroke="#c81e1e" stroke-width="1.8" stroke-linecap="round" opacity="0.82"/>
-              <path d="M16 176 Q 170 172, 338 177" stroke="#c81e1e" stroke-width="1.8" stroke-linecap="round" opacity="0.82"/>
-              <path d="M342 162 L342 184 M330 177 L354 177" stroke="#c81e1e" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M4 22 L4 6 L26 6" stroke="#c81e1e" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linecap="round"/>
+              <path d="M394 6 L416 6 L416 22" stroke="#c81e1e" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linecap="round"/>
+              <path d="M12 183 Q 175 178, 355 184" stroke="#c81e1e" stroke-width="1.8" vector-effect="non-scaling-stroke" stroke-linecap="round" opacity="0.88"/>
+              <path d="M394 184 L416 184 L416 168" stroke="#c81e1e" stroke-width="1.6" vector-effect="non-scaling-stroke" stroke-linecap="round"/>
             </svg>
           </div>
 
@@ -1496,7 +1531,7 @@
 
           <div class="wipe-stage" id="wipe-stage">
             <!-- Underneath: Tabassum's Real HD Studio Broadcast Still -->
-            <img class="wipe-live-img" src="https://img.youtube.com/vi/vNh-wNAYQsA/maxresdefault.jpg" alt="Tabassum Parveen Live Broadcast Frame" />
+            <img class="wipe-live-img" src="https://img.youtube.com/vi/vNh-wNAYQsA/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/vNh-wNAYQsA/hqdefault.jpg';" alt="Tabassum Parveen Live Broadcast Frame" />
 
             <!-- On Top (Clipped): Real Bespoke Nano Banana Hand-Drawn Graphite Storyboard Sketch -->
             <div class="wipe-sketch-wrap" id="wipe-sketch-wrap">
@@ -1539,7 +1574,7 @@
           <!-- Panel 01: Studio Broadcast -->
           <article class="film-cell" data-play="gLb_B20vDrE" data-mode="video" data-title="पाकिस्तान टूट गया? Has the Breakup of Pakistan Begun?" data-url="https://youtu.be/gLb_B20vDrE">
             <div class="film-frame-box">
-              <img class="fc-live" src="https://img.youtube.com/vi/gLb_B20vDrE/maxresdefault.jpg" alt="Studio Geopolitics Broadcast" loading="lazy" />
+              <img class="fc-live" src="https://img.youtube.com/vi/gLb_B20vDrE/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/gLb_B20vDrE/hqdefault.jpg';" alt="Studio Geopolitics Broadcast" loading="lazy" />
               <img class="fc-sketch" src="assets/sketch_studio.jpg" alt="Hand-drawn Storyboard Panel 01: Studio Anchor" />
               <span class="fc-roll-pill">▶ ROLL SCENE</span>
             </div>
@@ -1552,7 +1587,7 @@
           <!-- Panel 02: On-The-Ground Field Report -->
           <article class="film-cell" data-play="Ucr3Hv-RvNM" data-mode="video" data-title="🔥 दिवाली पर फायर ब्रिगेड अलर्ट ! हर कॉल पर तैयार अग्निशमन दल" data-url="https://youtu.be/Ucr3Hv-RvNM">
             <div class="film-frame-box">
-              <img class="fc-live" src="https://img.youtube.com/vi/Ucr3Hv-RvNM/maxresdefault.jpg" alt="Diwali Fire Brigade Ground Report" loading="lazy" />
+              <img class="fc-live" src="https://img.youtube.com/vi/Ucr3Hv-RvNM/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/Ucr3Hv-RvNM/hqdefault.jpg';" alt="Diwali Fire Brigade Ground Report" loading="lazy" />
               <img class="fc-sketch" src="assets/sketch_field.jpg" alt="Hand-drawn Storyboard Panel 02: Ground Zero Field Mic" />
               <span class="fc-roll-pill">▶ ROLL SCENE</span>
             </div>
@@ -1565,7 +1600,7 @@
           <!-- Panel 03: Exclusive 1-on-1 Interview -->
           <article class="film-cell" data-play="Dynr9hNHWWk" data-mode="video" data-title="Dr. Pallavi Nigam (Dietitian, Apollo Sage Hospital, Bhopal)" data-url="https://youtu.be/Dynr9hNHWWk">
             <div class="film-frame-box">
-              <img class="fc-live" src="https://img.youtube.com/vi/Dynr9hNHWWk/maxresdefault.jpg" alt="Exclusive 1-on-1 Interview Apollo Sage Hospital" loading="lazy" />
+              <img class="fc-live" src="https://img.youtube.com/vi/Dynr9hNHWWk/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/Dynr9hNHWWk/hqdefault.jpg';" alt="Exclusive 1-on-1 Interview Apollo Sage Hospital" loading="lazy" />
               <img class="fc-sketch" src="assets/sketch_interview.jpg" alt="Hand-drawn Storyboard Panel 03: Exclusive Interview" />
               <span class="fc-roll-pill">▶ ROLL SCENE</span>
             </div>
@@ -1578,7 +1613,7 @@
           <!-- Panel 04: Prime-Time Global Desk -->
           <article class="film-cell" data-play="Drva_zbBPYk" data-mode="video" data-title="Crude Oil to Hit $100? Hormuz Attack &amp; Petrol Prices Explained" data-url="https://youtu.be/Drva_zbBPYk">
             <div class="film-frame-box">
-              <img class="fc-live" src="https://img.youtube.com/vi/Drva_zbBPYk/maxresdefault.jpg" alt="Hormuz Attack Crude Oil Geopolitics Broadcast" loading="lazy" />
+              <img class="fc-live" src="https://img.youtube.com/vi/Drva_zbBPYk/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/Drva_zbBPYk/hqdefault.jpg';" alt="Hormuz Attack Crude Oil Geopolitics Broadcast" loading="lazy" />
               <img class="fc-sketch" src="assets/sketch_hero.jpg" alt="Hand-drawn Storyboard Panel 04: Prime-Time Desk" />
               <span class="fc-roll-pill">▶ ROLL SCENE</span>
             </div>
@@ -1589,6 +1624,7 @@
           </article>
         </div>
       </div>
+      <div class="film-swipe-hint">← SWIPE 35MM FILM STRIP • TAP ANY FRAME TO ROLL →</div>
     </section>
 
     <!-- ======================================================================
@@ -1601,9 +1637,11 @@
         <div class="pt-stage-grid">
           <!-- Main Cinema Broadcast Viewport -->
           <div class="pt-screen-card" id="pt-screen" data-play="vNh-wNAYQsA" data-mode="video" data-title="आखिर क्यों झुके मोदी? | 12 घंटे में बदल गया पूरा खेल!" data-url="https://youtu.be/vNh-wNAYQsA">
-            <img id="pt-img" src="https://img.youtube.com/vi/vNh-wNAYQsA/maxresdefault.jpg" alt="Prime-Time Broadcast Frame" />
-            <div class="pt-play-ring" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg>
+            <div class="pt-media-box">
+              <img id="pt-img" src="https://img.youtube.com/vi/vNh-wNAYQsA/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/vNh-wNAYQsA/hqdefault.jpg';" alt="Prime-Time Broadcast Frame" />
+              <div class="pt-play-ring" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><polygon points="7 4 21 12 7 20 7 4"/></svg>
+              </div>
             </div>
             <div class="pt-chyron">
               <div class="pt-chyron-kicker" id="pt-kicker"><span class="tx-dot"></span>CHAPTER 01 • STUDIO BULLETIN • 1.7K+ VIEWS</div>
@@ -1705,7 +1743,7 @@
               <span class="ap-id">ID: TP-AIR-2026</span>
             </div>
             <div class="ap-portrait">
-              <img src="https://img.youtube.com/vi/hE8UIqBCQB8/maxresdefault.jpg" alt="Tabassum Parveen Studio Portrait" loading="lazy" />
+              <img src="https://img.youtube.com/vi/hE8UIqBCQB8/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://img.youtube.com/vi/hE8UIqBCQB8/hqdefault.jpg';" alt="Tabassum Parveen Studio Portrait" loading="lazy" />
             </div>
             <div class="ap-name">Tabassum Parveen</div>
             <div class="ap-role">BROADCAST JOURNALIST • BHOPAL, M.P.</div>
